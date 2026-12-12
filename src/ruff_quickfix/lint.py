@@ -1,3 +1,6 @@
+# Copyright (c) 2024 Neal Joslin
+# SPDX-FileCopyrightText: 2024 Neal Joslin <neal@joslin.io>
+# SPDX-License-Identifier: Apache-2.0
 """
 File:        ruff_quickfix/lint.py
 Author:      Neal Joslin
@@ -8,7 +11,7 @@ Description: Linting and formatting
 
 import json
 import sys
-from pathlib import Path
+from pathlib import Path  # noqa: TC003
 from subprocess import run
 
 from click import echo

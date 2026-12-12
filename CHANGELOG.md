@@ -52,3 +52,11 @@
 ### Fixes
 
 * Removed coverage reporter in local tox tests
+
+## 0.3.0 - 2026-12-12
+
+## Changes
+
+* uv instead of poetry
+* justfile instead of Makefile
+* Updated `default.nix`

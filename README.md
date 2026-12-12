@@ -4,8 +4,10 @@
 # ruff-quickfix
 
 [![Version](https://img.shields.io/pypi/v/ruff-quickfix?style=for-the-badge)](https://pypi.org/project/ruff-quickfix/)
+[![uv](https://img.shields.io/badge/UV-%23DE5FE9.svg?style=for-the-badge&logo=uv&logoColor=white)](https://docs.astral.sh/uv/)
+[![Nix](https://img.shields.io/badge/Nix-5277C3?style=for-the-badge&logo=NixOS&logoColor=fff)](https://nixos.org/)
+
 ![Python Versions](https://img.shields.io/pypi/pyversions/ruff-quickfix?style=for-the-badge&logo=python&logoColor=white)
-[![Poetry](https://img.shields.io/endpoint?url=https://python-poetry.org/badge/v0.json&style=for-the-badge)](https://python-poetry.org/)
 
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/Nealium/ruff-quickfix/tox.yml?style=for-the-badge)
 ![Codacy grade](https://img.shields.io/codacy/grade/604aba9fddc14c739a9148cd71efe5c4?style=for-the-badge)
@@ -13,11 +15,12 @@
 
 </div>
 
-This is a simple wrapper for the Python linter [ruff](https://github.com/astral-sh/ruff)
-that allows it to be easily used with (neo)vim's quickfix.
+This is a basic wrapper for the Python linter [ruff](https://github.com/astral-sh/ruff)
+that allows it to be used with (neo)vim's quickfix.
 
-**Why?** I like Vim's quickfix and find it more useful in some situations over
-using an LSP. Also this is an excuse to learn publishing.
+**Why?** I like Vim's quickfix and find it more useful in some
+situations over using an LSP. Also this is an excuse to learn
+publishing.
 
 ![Screenshot](screenshot.png)
 
@@ -31,7 +34,7 @@ using an LSP. Also this is an excuse to learn publishing.
 * [GitHub](https://github.com/Nealium/ruff-quickfix): `pipx install git+https://github.com/Nealium/ruff-quickfix`
 * If you don't already have ruff you include it as an "extra"
   * `pipx install ruff-quickfix[ruff]`
-  * if zsh: `pipx install ruff-quickfix\[ruff\]`
+  * if Zsh: `pipx install ruff-quickfix\[ruff\]`
 
 ### Source
 
@@ -39,23 +42,24 @@ Clone project: `git clone https://github.com/Nealium/ruff-quickfix.git`
 
 * Pipx: `pipx install .`
 * Pip: `pip install .`
-* Poetry: `poetry install`
+* Poetry: `uv sync`
 * From Wheel:
-  * `poetry install`
-  * `poetry build`
+  * `uv sync`
+  * `uv build`
   * `pipx install dist/*.whl`
 
 ### [Home Manager](https://github.com/nix-community/home-manager) *(nix)*
 
-**Note!** This **will** crash on the first run as the sha256 isn't *real*. Once
-it crashes the error message will provide the *actual* sha256 that is required.
+**Note!** This **will** fail on the first run as the sha256 isn't
+*real*. Once it fails the error message will provide the *actual*
+sha256 that is required.
 
 1. Insert items into `home.nix`
 2. Replace `rev` with the most recent commit's hash
 3. Run
 4. Replace placeholder `sha256` with actual hash from error message
 5. Re-run
-6. Validate: `ruff-quickfix --help`
+6. Check: `ruff-quickfix --help`
 
 ```nix
 { config, pkgs, ... }:
@@ -162,6 +166,7 @@ command Pruff call s:ProjectRuffMake()
 
 ## Extras
 
-Inside the extras directory you will find files that allow you to easily toggle
-between pylint and ruff. It also contains a standalone file of ruff-quickfix
-that doesn't require on [click](https://click.palletsprojects.com)
+Inside the extras directory you will find files that allow
+you to toggle between pylint and ruff. It also contains a
+standalone file of ruff-quickfix that doesn't require on
+[click](https://click.palletsprojects.com)

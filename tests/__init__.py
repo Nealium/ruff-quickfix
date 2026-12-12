@@ -1,3 +1,6 @@
+# Copyright (c) 2024 Neal Joslin
+# SPDX-FileCopyrightText: 2024 Neal Joslin <neal@joslin.io>
+# SPDX-License-Identifier: Apache-2.0
 """
 File:        tests/__init__.py
 Author:      Neal Joslin

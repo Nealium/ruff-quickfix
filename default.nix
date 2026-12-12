@@ -1,20 +1,45 @@
-{ pkgs ? import <nixpkgs> {} }:
+{pkgs ? import <nixpkgs> { },}:
 
-with pkgs;
+let
+  lib = pkgs.lib;
+  py = pkgs.python314.pkgs;
+  pyproject = builtins.fromTOML (builtins.readFile ./pyproject.toml);
+in
 
-python312Packages.buildPythonPackage {
-  pname = "ruff-quickfix";
-  version = "0.2.1";
+py.buildPythonPackage {
+  pname = pyproject.project.name;
+  version = pyproject.project.version;
   pyproject = true;
 
-  src = ./.;
+  src = lib.fileset.toSource {
+    root = ./.;
+    fileset = lib.fileset.unions [
+      ./pyproject.toml
+      ./src
+      ./README.md
+      ./LICENSE
+    ];
+  };
 
-  nativeBuildInputs = [
-    python312Packages.poetry-core
+  build-system = [ py.uv-build ];
+
+  dependencies = with py; [
+    click
     ruff
   ];
 
-  propagatedBuildInputs = with python312Packages; [
-    click 
-  ];
+  pythonImportsCheck = [ "ruff_quickfix" ];
+
+  meta = {
+    mainProgram = pyproject.project.name or "";
+    description = pyproject.project.description or "";
+    maintainers = [
+      {
+        name = "Neal Joslin";
+        email = "neal@joslin.io";
+        github = "nealium";
+        githubId = 7839406;
+      }
+    ];
+  };
 }

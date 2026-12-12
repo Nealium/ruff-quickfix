@@ -1,3 +1,6 @@
+# Copyright (c) 2024 Neal Joslin
+# SPDX-FileCopyrightText: 2024 Neal Joslin <neal@joslin.io>
+# SPDX-License-Identifier: Apache-2.0
 """
 File:        ruff_quickfix/cli
 Author:      Neal Joslin
