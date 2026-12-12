@@ -35,7 +35,7 @@ test = [
     "pytest-cov>=5.0.0",
     "pytest-mock>=3.14.0",
 ]
-pipeline = ["ruff==0.15.14"]
+pipeline = ["ruff==0.17.6"]
 
 [ruff.format]
 quote-style = "double"
