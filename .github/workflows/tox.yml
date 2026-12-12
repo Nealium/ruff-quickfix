@@ -21,8 +21,8 @@ jobs:
         py: ["3.15", "3.14", "3.13", "3.12", "3.11"]
         os: [ubuntu-latest]
     steps:
-      - uses: actions/checkout@v6
-      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78  # v7.6.0
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
       - name: Install tox
@@ -45,8 +45,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: Codacy
     steps:
-      - uses: actions/checkout@v6
-      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78  # v7.6.0
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
       - name: Install tox
